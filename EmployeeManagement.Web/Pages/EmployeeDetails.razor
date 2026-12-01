@@ -1,0 +1,25 @@
+@page "/EmployeeDetails/{id}"
+@page "/EmployeeDetails"
+@inherits EmployeeDetailsBase
+
+<h1>Employee Details</h1>
+@if (Employee is null || Employee.Department is null)
+{
+    <p role="status">Chargement…</p>
+}
+else
+{
+    <article class="details">
+        <img src="@Employee.PhotoPath" alt="Photo de @Employee.FirstName @Employee.LastName" />
+        <dl>
+            <dt>Employee ID</dt><dd>@Employee.EmployeeId</dd>
+            <dt>First name</dt><dd>@Employee.FirstName</dd>
+            <dt>Last name</dt><dd>@Employee.LastName</dd>
+            <dt>Email</dt><dd>@Employee.Email</dd>
+            <dt>Date of birth</dt><dd>@Employee.DateOfBrith.ToShortDateString()</dd>
+            <dt>Department</dt><dd>@Employee.Department.DepartmentName</dd>
+        </dl>
+        <a href="/EmployeeList">Back</a> <a href="editemployee/@Employee.EmployeeId">Edit</a>
+        <button type="button" @onclick="Delete">Delete</button>
+    </article>
+}

@@ -1,0 +1,14 @@
+@page "/editemployee/{id}"
+@inherits EditEmployeeBase
+
+<h1>Edit Employee</h1>
+<EditForm Model="@Employee" OnValidSubmit="Save">
+    <div class="form-row"><label for="first">First name</label><InputText id="first" @bind-Value="Employee.FirstName" /></div>
+    <div class="form-row"><label for="last">Last name</label><InputText id="last" @bind-Value="Employee.LastName" /></div>
+    <div class="form-row"><label for="email">Email</label><InputText id="email" @bind-Value="Employee.Email" /></div>
+    <div class="form-row"><label for="department">Department</label><InputSelect id="department" @bind-Value="DepartmentId">
+        @foreach (var dept in Departments) { <option value="@dept.DepartmentId">@dept.DepartmentName</option> }
+    </InputSelect></div>
+    <button type="submit">Save</button>
+</EditForm>
+@if (Saved) { <p role="status">Modifications enregistrées.</p> }

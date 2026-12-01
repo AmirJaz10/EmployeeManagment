@@ -1,0 +1,29 @@
+@page "/EmployeeList"
+@page "/"
+@inherits EmployeeListBase
+
+<header class="page-heading">
+    <div>
+        <p class="eyebrow">PEOPLE DIRECTORY</p>
+        <h1>Employee List</h1>
+        <p class="page-subtitle">Browse your team and manage employee details.</p>
+    </div>
+    <span class="count-badge">@Employees.Count() employees</span>
+</header>
+<div class="cards">
+    @foreach (var employee in Employees)
+    {
+        <article class="card">
+            <img class="employee-photo" src="@employee.PhotoPath" alt="Photo de @employee.FirstName @employee.LastName" />
+            <div class="employee-info">
+                <h2>@employee.FirstName @employee.LastName</h2>
+                <p class="department"><span class="department-dot"></span>@employee.Department.DepartmentName</p>
+            </div>
+            <div class="actions">
+                <a href="EmployeeDetails/@employee.EmployeeId">View</a>
+                <a href="editemployee/@employee.EmployeeId">Edit</a>
+                <button type="button" @onclick="() => Delete(employee.EmployeeId)">Delete</button>
+            </div>
+        </article>
+    }
+</div>

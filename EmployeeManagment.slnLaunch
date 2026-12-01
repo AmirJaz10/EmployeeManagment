@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Employee Management (API + Web)",
+    "Projects": [
+      {
+        "Path": "EmployeeManagment\\EmployeeManagement.Api.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "EmployeeManagement.Web\\EmployeeManagement.Web.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
